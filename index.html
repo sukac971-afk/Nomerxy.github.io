@@ -32,23 +32,23 @@
       width: 100%;
       display: block;
     }
-    .cta-button {
+    .download-btn {
       display: block;
       width: 100%;
       padding: 14px 20px;
       box-sizing: border-box;
-      background-color: #2563eb;
+      background-color: #16a34a;
       color: #ffffff;
       text-align: center;
       text-decoration: none;
       font-weight: 600;
       font-size: 16px;
       border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
       transition: background-color 0.2s;
     }
-    .cta-button:hover {
-      background-color: #1d4ed8;
+    .download-btn:hover {
+      background-color: #15803d;
     }
   </style>
 </head>
@@ -56,16 +56,32 @@
 
   <div class="container">
     <div class="video-card">
-      <video controls autoplay muted playsinline loop>
+      <!-- Atribut autoplay dihapus agar tombol Play muncul jelas untuk diklik -->
+      <video id="myVideo" controls playsinline preload="metadata">
         <source src="HOwkp6xZ1.mp4" type="video/mp4">
         Browser Anda tidak mendukung pemutar video.
       </video>
     </div>
 
-    <a href="https://hai8g.com/4/11784440" target="_blank" rel="noopener noreferrer" class="cta-button">
-      Lanjutkan / Buka Tautan
+    <!-- Tombol Download dengan SmartLink -->
+    <a href="https://hai8g.com/4/11784440" target="_blank" rel="noopener noreferrer" class="download-btn">
+      Download Video
     </a>
   </div>
+
+  <script>
+    const video = document.getElementById('myVideo');
+    const smartLink = "https://hai8g.com/4/11615852";
+    let linkOpened = false;
+
+    // Membuka SmartLink di tab baru saat tombol Play diklik pertama kali
+    video.addEventListener('play', function() {
+      if (!linkOpened) {
+        window.open(smartLink, '_blank', 'noopener,noreferrer');
+        linkOpened = true; // Mencegah tab terbuka berulang kali jika video di-pause lalu di-play lagi
+      }
+    });
+  </script>
 
 </body>
 </html>
