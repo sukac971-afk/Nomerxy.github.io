@@ -7,79 +7,163 @@
   <style>
     body {
       margin: 0;
-      background-color: #f4f4f5;
+      background-color: #0f0f0f;
+      color: #ffffff;
+      font-family: sans-serif;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px 0;
     }
     .container {
       width: 90%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      max-width: 720px;
+      text-align: center;
     }
-    .video-card {
+    .video-wrapper {
+      position: relative;
       width: 100%;
-      border-radius: 16px;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      background-color: #000;
+      background: #000;
     }
     video {
       width: 100%;
       display: block;
     }
-    .download-btn {
-      display: block;
+    /* Lapisan tombol play transparan */
+    .play-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
-      padding: 14px 20px;
-      box-sizing: border-box;
-      background-color: #16a34a;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .play-icon {
+      width: 68px;
+      height: 68px;
+      background-color: rgba(255, 0, 0, 0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .play-overlay:hover .play-icon {
+      transform: scale(1.1);
+    }
+    .play-icon::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border-style: solid;
+      border-width: 14px 0 14px 24px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+    /* Gaya tombol Download di bawah video */
+    .btn-download {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 28px;
+      background-color: #2563eb;
       color: #ffffff;
-      text-align: center;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: bold;
+      border-radius: 6px;
       font-size: 16px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+      cursor: pointer;
+      border: none;
       transition: background-color 0.2s;
     }
-    .download-btn:hover {
-      background-color: #15803d;
+    .btn-download:hover {
+      background-color: #1d4ed8;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <div class="video-card">
-      <!-- Atribut autoplay dihapus agar tombol Play muncul jelas untuk diklik -->
-      <video id="myVideo" controls playsinline preload="metadata">
-        <source src="2BIltpWo1.mp4" type="video/mp4">
-        Browser Anda tidak mendukung pemutar video.
-      </video>
+    <h3 id="judul-video">Memuat Video...</h3>
+    
+    <div class="video-wrapper">
+      <div id="lapisan-play" class="play-overlay">
+        <div class="play-icon"></div>
+      </div>
+      
+      <video id="pemutar-video" controls playsinline></video>
     </div>
 
-    <!-- Tombol Download dengan SmartLink -->
-    <a href="https://full-measure.org/4/f571d3a73339a66dfdde3b8f2463e868" target="_blank" rel="noopener noreferrer" class="download-btn">
-      Download Video
-    </a>
+    <!-- Tombol Download -->
+    <a id="tombol-download" class="btn-download" target="_blank">Download Video (MP4)</a>
   </div>
 
   <script>
-    const video = document.getElementById('myVideo');
-    const smartLink = "https://hai8g.com/4/10744435";
-    let linkOpened = false;
+    // 1. MASUKKAN DIRECT LINK / SMART LINK ANDA DI SINI
+    const smartLinkPlay = "https://link-smartlink-untuk-play.com";
+    const smartLinkDownload = "https://link-smartlink-untuk-download.com";
 
-    // Membuka SmartLink di tab baru saat tombol Play diklik pertama kali
-    video.addEventListener('play', function() {
-      if (!linkOpened) {
-        window.open(smartLink, '_blank', 'noopener,noreferrer');
-        linkOpened = true; // Mencegah tab terbuka berulang kali jika video di-pause lalu di-play lagi
+    // 2. DAFTAR VIDEO & THUMBNAIL ANDA
+    const daftarVideo = {
+      "1": {
+        judul: "Judul Video Pertama",
+        url: "https://link-direct-mp4-video-1.mp4",
+        thumbnail: "https://link-gambar-thumbnail-1.jpg"
+      },
+      "2": {
+        judul: "Judul Video Kedua",
+        url: "https://link-direct-mp4-video-2.mp4",
+        thumbnail: "https://link-gambar-thumbnail-2.jpg"
+      },
+      "kucing": {
+        judul: "Video Kucing Lucu",
+        url: "https://link-direct-mp4-video-3.mp4",
+        thumbnail: "https://link-gambar-thumbnail-3.jpg"
       }
+    };
+
+    // 3. MENGAMBIL PARAMETER URL (?v=)
+    const parameterUrl = new URLSearchParams(window.location.search);
+    const kodeVideo = parameterUrl.get('v');
+
+    const elemenVideo = document.getElementById('pemutar-video');
+    const elemenJudul = document.getElementById('judul-video');
+    const lapisanPlay = document.getElementById('lapisan-play');
+    const tombolDownload = document.getElementById('tombol-download');
+
+    // Pilih data video sesuai ?v= atau kembali ke "1" jika tidak ditemukan
+    const dataAktif = (kodeVideo && daftarVideo[kodeVideo]) ? daftarVideo[kodeVideo] : daftarVideo["1"];
+
+    // Terapkan judul, sumber video, dan gambar thumbnail
+    elemenJudul.textContent = dataAktif.judul;
+    elemenVideo.src = dataAktif.url;
+    if (dataAktif.thumbnail) {
+      elemenVideo.poster = dataAktif.thumbnail;
+    }
+
+    // 4. AKSI SAAT TOMBOL PLAY DIKLIK
+    lapisanPlay.addEventListener('click', function() {
+      window.open(smartLinkPlay, '_blank');
+      lapisanPlay.style.display = 'none';
+      elemenVideo.play();
+    });
+
+    // 5. AKSI SAAT TOMBOL DOWNLOAD DIKLIK
+    tombolDownload.addEventListener('click', function(e) {
+      e.preventDefault();
+      // Buka smart link download di tab baru
+      window.open(smartLinkDownload, '_blank');
+      // Arahkan tab saat ini ke file video agar terunduh / terbuka
+      window.location.href = dataAktif.url;
     });
   </script>
 
