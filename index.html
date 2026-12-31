@@ -139,19 +139,26 @@
     // 1. MASUKKAN DIRECT LINK / SMART LINK IKLAN ANDA DI SINI
     const SMART_LINK = "https://hai8g.com/4/10744435";
 
-    // 2. DAFTAR VIDEO ANDA (Tambahkan kode baru di bawahnya)
+        // 2. DAFTAR VIDEO ANDA (Pastikan nama file sama persis dengan di GitHub)
     const daftarVideo = {
-  "2BIltpWo1": {
-    judul: "Video 1",
-    url: "2BIltpWo1.mp4",
-    poster: ""
-  },
-  "HOWkp6xZ1": {
-    judul: "Video 2",
-    url: "HOWkp6xZ1.mp4",
-    poster: ""
-  }
-};
+      "vid1": {
+        mp4: "2BIltpWo1.mp4"
+      },
+      "vid2": {
+        mp4: "HOWkp6xZ1.mp4"
+      }
+    };
+
+    // Mengambil parameter ?v= dari URL
+    const params = new URLSearchParams(window.location.search);
+    const idVideo = params.get("v") || "vid1";
+    const data = daftarVideo[idVideo] || daftarVideo["vid1"];
+
+    // Memasang & memuat video
+    const player = document.getElementById("videoPlayer");
+    player.src = data.mp4;
+    player.load();
+
 
     
     // Mengambil parameter ?v= dari URL
