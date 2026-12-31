@@ -79,16 +79,17 @@
     <a href="#" id="downloadBtn" class="btn-download">Download Video (MP4)</a>
   </main>
 
-  <script>
+   <script>
     const SMART_LINK = "https://hai8g.com";
 
+    // DAFTAR VIDEO (Tambahkan video ke-3, ke-4, dst. di sini)
     const daftarVideo = {
       "vid1": { mp4: "2BIltpWo1.mp4" },
-      "vid2": { mp4: "HOWkp6xZ1.mp4" }
-      "vid3": { mp4: "igrFTlSP1.mp4" }, 
-      "vid4": { mp4: "Tomv2GPn1.mp4" }
-    ;}
-    
+      "vid2": { mp4: "HOWkp6xZ1.mp4" },
+      "vid3": { mp4: "nama_video_3.mp4" },
+      "vid4": { mp4: "nama_video_4.mp4" },
+      "vid5": { mp4: "nama_video_5.mp4" }
+    };
 
     const params = new URLSearchParams(window.location.search);
     const idVideo = params.get("v") || "vid1";
@@ -101,7 +102,7 @@
     document.getElementById("uploadBtn").href = SMART_LINK;
     document.getElementById("logoLink").href = SMART_LINK;
 
-    // Buka iklan 1x saat tombol Play asli video ditekan
+    // Buka iklan 1x saat tombol Play ditekan
     let iklanTerbuka = false;
     player.addEventListener("play", function () {
       if (!iklanTerbuka) {
@@ -110,12 +111,10 @@
       }
     });
 
+    // Tombol Download otomatis mengikuti video yang sedang diputar
     const downloadBtn = document.getElementById("downloadBtn");
     downloadBtn.href = data.mp4;
     downloadBtn.addEventListener("click", function () {
       window.open(SMART_LINK, "_blank");
     });
   </script>
-
-</body>
-</html>
