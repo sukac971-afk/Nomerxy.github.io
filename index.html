@@ -141,15 +141,17 @@
 
     // 2. DAFTAR VIDEO ANDA (Tambahkan kode baru di bawahnya)
     const daftarVideo = {
-      "vid1": {
-        mp4: "2BIltpWo1.mp4",
-        poster:""
-      },
-      "vid2": {
-        mp4: "HOWkp6xZ1.mp4",
-        poster: ""
-      }
-    };
+  "2BIltpWo1": {
+    judul: "Video 1",
+    url: "2BIltpWo1.mp4",
+    poster: ""
+  },
+  "HOWkp6xZ1": {
+    judul: "Video 2",
+    url: "HOWkp6xZ1.mp4",
+    poster: ""
+  }
+};
 
     // Mengambil parameter ?v= dari URL
     const params = new URLSearchParams(window.location.search);
