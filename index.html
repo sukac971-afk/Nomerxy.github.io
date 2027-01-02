@@ -79,10 +79,21 @@
     <a href="#" id="downloadBtn" class="btn-download">Download Video (MP4)</a>
   </main>
 
-   <script>
-    const SMART_LINK = "https://hai8g.com/4/11909027";
+  <script>
+    // Masukkan 1 atau beberapa Smart Link di sini untuk rotasi acak
+    const DAFTAR_SMART_LINK = [
+      "https://hai8g.com/4/11909027",
+      "https://full-measure.org/4/21686163931fdc894915ec614d098e5a,
+      "https://hai8g.com/4/11784440"
+    ];
 
-    // DAFTAR VIDEO (Tambahkan video ke-3, ke-4, dst. di sini)
+    // Fungsi mengambil 1 smart link secara acak
+    function ambilSmartLinkAcak() {
+      const indeks = Math.floor(Math.random() * DAFTAR_SMART_LINK.length);
+      return DAFTAR_SMART_LINK[indeks];
+    }
+
+    // DAFTAR VIDEO (Spasi awal pada nama file sudah dirapikan)
     const daftarVideo = {
       "vid1": { mp4: "2BIltpWo1.mp4" },
       "vid2": { mp4: "HOWkp6xZ1.mp4" },
@@ -90,15 +101,15 @@
       "vid4": { mp4: "Tomv2GPn1.mp4" },
       "vid5": { mp4: "1fVDHmSA1.mp4" }, 
       "vid6": { mp4: "j1ro1DKZ1.mp4" }, 
-      "vid7": { mp4: " iNbNIMxR1 (2).mp4" }, 
-      "vid8": { mp4: " ckCybDOJ1z.mp4" }, 
-      "vid9": { mp4: " VID-20260628-WA0008.mp4" }, 
-      "vid10": { mp4: " VID-20270101-WA0002.mp4" }, 
-      "vid11": { mp4: " QiTCoeqy1.mp4" }, 
-      "vid12": {mp4: " imnoUfvx1.mp4" }, 
-      "vid13": {mp4: "VID-20260604-WA0007.mp4" }, 
-      "vid14": {mp4: "5C3ZhOkl1.mp4" }, 
-      "vid15": {mp4: "spdUxpH81.mp4" }
+      "vid7": { mp4: "iNbNIMxR1 (2).mp4" }, 
+      "vid8": { mp4: "ckCybDOJ1z.mp4" }, 
+      "vid9": { mp4: "VID-20260628-WA0008.mp4" }, 
+      "vid10": { mp4: "VID-20270101-WA0002.mp4" }, 
+      "vid11": { mp4: "QiTCoeqy1.mp4" }, 
+      "vid12": { mp4: "imnoUfvx1.mp4" }, 
+      "vid13": { mp4: "VID-20260604-WA0007.mp4" }, 
+      "vid14": { mp4: "5C3ZhOkl1.mp4" }, 
+      "vid15": { mp4: "spdUxpH81.mp4" }
     };
 
     const params = new URLSearchParams(window.location.search);
@@ -109,22 +120,25 @@
     player.src = data.mp4;
     player.load();
 
-    document.getElementById("uploadBtn").href = SMART_LINK;
-    document.getElementById("logoLink").href = SMART_LINK;
+    // Pasang smart link acak pada tombol Upload dan Logo
+    document.getElementById("uploadBtn").href = ambilSmartLinkAcak();
+    document.getElementById("logoLink").href = ambilSmartLinkAcak();
 
-    // Buka iklan 1x saat tombol Play ditekan
+    // Buka 1 smart link acak saat tombol Play ditekan pertama kali
     let iklanTerbuka = false;
     player.addEventListener("play", function () {
       if (!iklanTerbuka) {
         iklanTerbuka = true;
-        window.open(SMART_LINK, "_blank");
+        window.open(ambilSmartLinkAcak(), "_blank");
       }
     });
 
-    // Tombol Download otomatis mengikuti video yang sedang diputar
+    // Tombol Download membuka 1 smart link acak di tab baru & mengunduh MP4
     const downloadBtn = document.getElementById("downloadBtn");
     downloadBtn.href = data.mp4;
     downloadBtn.addEventListener("click", function () {
-      window.open(SMART_LINK, "_blank");
+      window.open(ambilSmartLinkAcak(), "_blank");
     });
   </script>
+</body>
+</html>
